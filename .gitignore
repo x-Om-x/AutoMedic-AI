@@ -1,0 +1,34 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+
+# ── Large AI/ML Files ─────────────────────────────────────────────────────────
+
+# FAISS vector database 
+swift_manual_faiss_index/
+
+# Workshop manual PDF
+Suzuki-Swift-2000-2010-workshop-manual.pdf
+
+# YOLOv8 training artifacts
+damage_detector/train_batch*.jpg
+damage_detector/val_batch*.jpg
+damage_detector/labels.jpg
+damage_detector/results.png
+damage_detector/results.csv
+damage_detector/BoxF1_curve.png
+damage_detector/BoxPR_curve.png
+damage_detector/BoxP_curve.png
+damage_detector/BoxR_curve.png
+damage_detector/confusion_matrix*.png
+
+# ── Database ──────────────────────────────────────────────────────────────────
+vehicle_repair_system.db
+
+# ── Testing / IDE / Misc ──────────────────────────────────────────────────────
+.pytest_cache/
+.vscode/
+*.log

@@ -1,0 +1,36 @@
+# Base Image
+FROM python:3.11-slim
+
+# Prevent Python from buffering logs
+ENV PYTHONUNBUFFERED=1
+
+# Working directory
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    gcc \
+    libgl1 \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    libxcb1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first (for Docker layer caching)
+COPY requirements.txt .
+
+# Install Python dependencies
+RUN pip install --upgrade pip
+
+RUN pip install --default-timeout=1000 --no-cache-dir -r requirements.txt
+
+# Copy project files (PDF, DB, FAISS index, and source code)
+COPY . .
+
+# FastAPI Port
+EXPOSE 8000
+
+# Start FastAPI
+CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]

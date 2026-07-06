@@ -1,0 +1,24 @@
+{
+  "best_model": "GradientBoostingRegressor",
+  "results": {
+    "RandomForestRegressor": {
+      "mae": 565.7478321548363,
+      "rmse": 918.4069843491626,
+      "r2": 0.9679810875650576
+    },
+    "GradientBoostingRegressor": {
+      "mae": 538.2886434510773,
+      "rmse": 856.0491879593286,
+      "r2": 0.9721815031144829
+    }
+  },
+  "feature_importances": {
+    "Base_Part_Price": 0.49762848518380026,
+    "Severity": 0.43043258304799303,
+    "Labor_Hours": 0.040787870441910505,
+    "Car_Age_Years": 0.030210910268735548,
+    "Model": 0.0005962586908587027,
+    "Part": 0.00018579081307667022,
+    "Make": 0.00015810155362531837
+  }
+}
